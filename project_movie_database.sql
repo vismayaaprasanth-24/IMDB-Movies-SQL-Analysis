@@ -1,0 +1,14 @@
+use project_movie_database;
+select * from movies;
+select * from directors;
+select count(*) as total_movies from movies;
+select * from directors where name in ('James Cameron', 'Luc Besson', 'John Woo');
+select * from directors where name like 'S%';
+select count(*) as female_directors from directors where gender = 1;
+select name from directors where gender = 1 order by id limit 1 offset 9;
+select original_title, popularity from movies order by popularity desc limit 3;
+select original_title, budget, revenue from movies order by revenue desc limit 3;
+select original_title, release_date, vote_average from movies where release_date >= '2000-01-01' order by vote_average desc limit 1;
+select m.original_title, d.name as director_name from movies m join directors d on m.director_id = d.id where d.name = 'Brenda Chapman';
+select d.name as director_name, count(m.id) as total_movies from directors d join movies m on d.id = m.director_id group by d.id, d.name order by total_movies desc limit 1;
+select d.name as director_name, sum(m.revenue) as total_revenue from directors d join movies m on d.id = m.director_id group by d.id, d.name order by total_revenue desc limit 1;
